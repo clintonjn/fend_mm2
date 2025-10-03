@@ -1575,6 +1575,32 @@ video {
   border-color: #a855f7;
 }
 
+/* Tooltip with pointer arrow */
+#tooltip {
+  color: white;
+}
+
+#tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 4px solid transparent;
+  border-top-color: var(--tooltip-color, #1f2937);
+}
+
+/* Dark mode tooltip text */
+#tooltip:is(.dark *) {
+  color: white;
+}
+
+/* Bar hover effect - make both bars thicker together */
+#chart-container > div:hover {
+  transform: scaleX(1.1);
+  transition: transform 0.2s ease;
+}
+
 .blueTextColor:is(.dark *){
   color: #8894FF;
 }

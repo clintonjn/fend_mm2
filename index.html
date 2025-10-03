@@ -243,7 +243,7 @@
         <div
           class="backgroundColor p-4 md:p-6 rounded-md shadow-md border borderColor w-full mt-6 md:mt-8 overflow-x-auto">
           <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-3">
-            <h2 class="text-lg font-semibold textColor">Job Statistics</h2>
+            <h2 class="text-lg font-normal textColor">Job Statistics</h2>
             <div class="flex flex-wrap items-center gap-4">
               <label class="text-sm flex items-center gap-1 textColor">
                 <input type="checkbox" checked class="accent-gray-400" id="toggle-view" />
@@ -260,14 +260,20 @@
           </div>
 
           <!-- Chart container with minimum width to ensure it's scrollable on mobile -->
-          <div class="relative h-[220px] border-t borderColor pt-6 min-w-[600px]">
+          <div class="relative h-[220px] pt-6 min-w-[600px]">
+            <!-- Horizontal grid lines aligned with Y-axis labels (100, 80, 60, 40, 20) -->
+            <div class="absolute border-t border-dashed border-gray-300 dark:border-gray-600" style="top: 6px; left: 60px; right: 20px;"></div>
+            <div class="absolute border-t border-dashed border-gray-300 dark:border-gray-600" style="top: 60px; left: 60px; right: 20px;"></div>
+            <div class="absolute border-t border-dashed border-gray-300 dark:border-gray-600" style="top: 114px; left: 60px; right: 20px;"></div>
+            <div class="absolute border-t border-dashed border-gray-300 dark:border-gray-600" style="top: 168px; left: 60px; right: 20px;"></div>
+            <div class="absolute border-t border-dashed border-gray-300 dark:border-gray-600" style="top: 220px; left: 60px; right: 20px;"></div>
+            
             <div class="absolute left-0 top-0 bottom-0 flex flex-col justify-between text-xs text-gray-500 z-10 pl-2">
               <span>100</span>
               <span>80</span>
               <span>60</span>
               <span>40</span>
               <span>20</span>
-              <span>0</span>
             </div>
 
             <div class="absolute inset-0 left-10 flex items-end justify-between px-4 h-full w-[calc(100%-40px)]"
@@ -290,7 +296,8 @@
           </div>
         </div>
         <div id="tooltip"
-          class="absolute px-2 py-1 text-xs rounded bg-white text-black shadow hidden pointer-events-none z-50"></div>
+          class="absolute w-8 h-6 flex items-center justify-center text-xs font-medium rounded text-white shadow-lg hidden pointer-events-none z-50"
+          style="transform: translateX(-50%);"></div>
       </div>
 
       <!-- Employee status and composition section - Made responsive -->
@@ -439,18 +446,18 @@
     document.addEventListener("DOMContentLoaded", function () {
       // Job data for the stacked bar chart
       const jobData = [
-        { month: "Jan", view: 30, applied: 50 },
-        { month: "Feb", view: 50, applied: 30 },
-        { month: "Mar", view: 60, applied: 20 },
-        { month: "Apr", view: 30, applied: 60 },
-        { month: "May", view: 55, applied: 40 },
-        { month: "Jun", view: 68, applied: 55 },
-        { month: "Jul", view: 34, applied: 23 },
-        { month: "Aug", view: 32, applied: 44 },
-        { month: "Sep", view: 23, applied: 45 },
-        { month: "Oct", view: 32, applied: 50 },
-        { month: "Nov", view: 50, applied: 40 },
-        { month: "Dec", view: 54, applied: 34 },
+        { month: "Jan", view: 75, applied: 52 },
+        { month: "Feb", view: 80, applied: 62 },
+        { month: "Mar", view: 85, applied: 70 },
+        { month: "Apr", view: 70, applied: 56 },
+        { month: "May", view: 65, applied: 44 },
+        { month: "Jun", view: 90, applied: 56 },
+        { month: "Jul", view: 78, applied: 62 },
+        { month: "Aug", view: 85, applied: 72 },
+        { month: "Sep", view: 75, applied: 64 },
+        { month: "Oct", view: 82, applied: 58 },
+        { month: "Nov", view: 88, applied: 50 },
+        { month: "Dec", view: 95, applied: 72 },
       ];
 
       function renderBars() {
@@ -466,27 +473,27 @@
         chartContainer.style.height = "100%";
 
         // Create bars for each month
-        jobData.forEach((data) => {
+        jobData.forEach((data, index) => {
           const barWrapper = document.createElement("div");
-          // Set wider width for bars with margin for spacing
-          barWrapper.style.width = "60px";
-          barWrapper.style.margin = "0 5px"; // 10px total gap between bars
+          // Set wider width for bars with reduced margin for spacing
+          barWrapper.style.width = "70px";
+          barWrapper.style.margin = "0 2px"; // 4px total gap between bars
           barWrapper.style.height = "100%";
           barWrapper.className = "flex flex-col justify-end items-center relative";
 
-          const viewHeight = (data.view / 100) * 100;
-          const appliedHeight = (data.applied / 100) * 100;
+          const viewHeight = ((data.view - 20) / 80) * 100; // Adjust for 20-100 range
+          const appliedHeight = ((data.applied - 20) / 80) * 100; // Adjust for 20-100 range
 
           // Top bar (view) with specified colors
           const viewBar = document.createElement("div");
-          viewBar.className = "w-full rounded-t";
+          viewBar.className = "w-full rounded absolute bottom-0";
           viewBar.style.height = `${viewHeight}%`;
           viewBar.style.minHeight = "1px";
           viewBar.dataset.tooltip = `Job View: ${data.view}`;
 
           // Bottom bar (applied) with specified colors
           const appliedBar = document.createElement("div");
-          appliedBar.className = "w-full rounded-t";
+          appliedBar.className = "w-full rounded absolute bottom-0";
           appliedBar.style.height = `${appliedHeight}%`;
           appliedBar.style.minHeight = "1px";
           appliedBar.dataset.tooltip = `Job Applied: ${data.applied}`;
@@ -503,13 +510,39 @@
           // Add tooltip event listeners
           [viewBar, appliedBar].forEach((el) => {
             el.addEventListener("mousemove", (e) => {
+              const rect = el.getBoundingClientRect();
+              const barCenterX = rect.left + rect.width / 2;
+              const number = el.dataset.tooltip.split(': ')[1];
+              const barColor = el.style.backgroundColor;
+              const isJobView = el.dataset.tooltip.includes('Job View');
+              const isDarkMode = document.documentElement.classList.contains('dark');
+              
               tooltip.classList.remove("hidden");
-              tooltip.textContent = el.dataset.tooltip;
-              tooltip.style.left = `${e.pageX + 10}px`;
-              tooltip.style.top = `${e.pageY - 30}px`;
+              tooltip.textContent = number;
+              tooltip.style.left = `${barCenterX}px`;
+              tooltip.style.top = `${rect.top - 45}px`;
+              tooltip.style.backgroundColor = barColor;
+              tooltip.style.setProperty('--tooltip-color', barColor);
+              
+              // Set text color: black for Job View in light mode, white otherwise
+              tooltip.style.color = (isJobView && !isDarkMode) ? 'black' : 'white';
+              
+              // Highlight corresponding month label
+              const monthLabels = document.querySelectorAll("#month-labels span");
+              if (monthLabels[index]) {
+                monthLabels[index].style.fontWeight = 'bold';
+                monthLabels[index].style.color = isDarkMode ? '#EAE0E0' : '#292D32';
+              }
             });
             el.addEventListener("mouseleave", () => {
               tooltip.classList.add("hidden");
+              
+              // Reset month label styling
+              const monthLabels = document.querySelectorAll("#month-labels span");
+              if (monthLabels[index]) {
+                monthLabels[index].style.fontWeight = 'normal';
+                monthLabels[index].style.color = '';
+              }
             });
           });
 
