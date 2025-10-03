@@ -35,13 +35,18 @@
             d="M3.75 5.25h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5" />
         </svg>
       </div>
+      <div class="pr-1 cursor-pointer md:hidden" id="mobile-search-btn">
+        <svg class="w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+        </svg>
+      </div>
       <span class="block dark:hidden"><img src="./images/LightLogo.svg" /></span>
       <span class="hidden dark:block"><img src="./images/DarkLogo.svg" /></span>
     </div>
 
     <!-- Search Bar -->
-    <div class="flex-1 mx-4">
-      <div class="relative w-full max-w-xl" style="margin-left: 85px;">
+    <div class="flex-1 mx-2 sm:mx-4 hidden md:block">
+      <div class="relative w-full min-w-48 max-w-xl sm:max-w-2xl md:max-w-6xl lg:max-w-7xl xl:max-w-none" style="margin-left: 95px; max-width: 50vw;">
         <input type="text" placeholder="Search..."
           class="w-full pl-10 pr-4 py-2 rounded-md iconsBackground focus:outline-none focus:ring-2 focus:ring-purple-500" />
         <div class="absolute left-3 top-2.5 text-gray-400">
@@ -52,7 +57,7 @@
     </div>
 
     <!-- Icons Section -->
-    <div class="flex items-center space-x-4">
+    <div class="flex items-center space-x-4 flex-shrink-0">
       <button onclick="document.documentElement.classList.toggle('dark')" class="p-2 iconsBackground rounded-15">
         <span class="block dark:hidden"><img src="./images/moon.svg" /></span>
         <span class="hidden dark:block"><img src="./images/sun.svg" /></span>
@@ -67,6 +72,19 @@
       </div>
     </div>
   </div>
+  
+  <!-- Mobile Search Overlay -->
+  <div id="mobile-search-overlay" class="hidden md:hidden w-full backgroundColor border-b borderColor p-4">
+    <div class="relative w-full">
+      <input type="text" placeholder="Search..." 
+        class="w-full pl-10 pr-4 py-2 rounded-md iconsBackground focus:outline-none focus:ring-2 focus:ring-purple-500" />
+      <div class="absolute left-3 top-2.5 text-gray-400">
+        <span class="block dark:hidden"><img src="./images/search-light.svg" /></span>
+        <span class="hidden dark:block"><img src="./images/search-dark.svg" /></span>
+      </div>
+    </div>
+  </div>
+  
   <div class="flex">
     <div class="w-64 backgroundColor hidden md:block shadow-md border-[1px] borderColor">
       <nav>
@@ -549,6 +567,15 @@
           const menu = document.querySelector('#menu').closest('.w-64');
           menu.classList.toggle('hidden');
           menu.classList.toggle('block');
+        });
+      }
+
+      // Mobile search toggle
+      const mobileSearchBtn = document.getElementById('mobile-search-btn');
+      const mobileSearchOverlay = document.getElementById('mobile-search-overlay');
+      if (mobileSearchBtn && mobileSearchOverlay) {
+        mobileSearchBtn.addEventListener('click', function () {
+          mobileSearchOverlay.classList.toggle('hidden');
         });
       }
     });
