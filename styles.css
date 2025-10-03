@@ -1532,6 +1532,49 @@ video {
   background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23FFFFFF' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
 }
 
+/* Custom checkbox styling */
+#toggle-view, #toggle-applied {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid;
+  border-radius: 3px;
+  position: relative;
+}
+
+#toggle-view {
+  border-color: #9ca3af;
+}
+
+#toggle-applied {
+  border-color: #a855f7;
+}
+
+#toggle-view:checked {
+  background-color: #9ca3af;
+  border-color: #9ca3af;
+}
+
+#toggle-applied:checked {
+  background-color: #a855f7;
+  border-color: #a855f7;
+}
+
+/* Dark mode checkbox borders */
+#toggle-view:is(.dark *), #toggle-applied:is(.dark *) {
+  border-color: #FFFFFF80;
+}
+
+#toggle-view:checked:is(.dark *) {
+  background-color: #9ca3af;
+  border-color: #9ca3af;
+}
+
+#toggle-applied:checked:is(.dark *) {
+  background-color: #a855f7;
+  border-color: #a855f7;
+}
+
 .blueTextColor:is(.dark *){
   color: #8894FF;
 }
