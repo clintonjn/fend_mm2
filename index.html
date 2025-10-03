@@ -304,39 +304,40 @@
       <div class="flex flex-col lg:flex-row gap-4 md:gap-8 w-full mx-auto mt-6 md:mt-8">
         <!-- Employee status -->
         <div class="backgroundColor p-4 md:p-6 rounded-md shadow-md border borderColor w-full lg:w-2/3 overflow-x-auto">
-          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 md:mb-6 gap-3">
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 md:mb-6 gap-3 mr-3">
             <h2 class="text-lg font-semibold textColor">Employee Status</h2>
-            <button class="flex items-center gap-2 px-4 py-2 bg-gray-700 rounded-md text-sm text-white">
+            <button class="flex items-center gap-1 px-2 py-2 rounded-md text-sm filterSortBtn responsiveFilterBtn">
               Filter & Short
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                class="lucide lucide-sliders-horizontal">
-                <line x1="21" x2="3" y1="4" y2="4"></line>
-                <line x1="21" x2="3" y1="12" y2="12"></line>
-                <line x1="21" x2="3" y1="20" y2="20"></line>
-                <line x1="14" x2="14" y1="4" y2="4"></line>
-                <line x1="14" x2="14" y1="12" y2="12"></line>
-                <line x1="14" x2="14" y1="20" y2="20"></line>
+              <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewBox="0 0 21 20" fill="none">
+                <path d="M17.6436 4.16663H15.1436" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M11.8102 2.5V5.83333" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M11.8102 4.16663H2.64355" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M5.97689 10H2.64355" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9.31018 8.33337V11.6667" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M18.4768 10H9.31018" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M17.6436 15.8334H15.1436" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M11.8102 14.1666V17.5" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M11.8102 15.8334H2.64355" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </button>
           </div>
 
           <!-- Table container with min-width to make it scrollable horizontally on small screens -->
-          <div class="overflow-x-auto">
+          <div class="overflow-x-auto pr-12">
             <table class="w-full" style="min-width: 600px;">
               <thead>
                 <tr class="border-b borderColor">
-                  <th class="text-left py-3 font-medium textColor">
+                  <th class="text-left py-3 tableHeading">
                     Employee Name
                   </th>
-                  <th class="text-left py-3 font-medium textColor">
+                  <th class="text-left py-3 tableHeading">
                     Department
                   </th>
-                  <th class="text-left py-3 font-medium textColor">Age</th>
-                  <th class="text-left py-3 font-medium textColor">
+                  <th class="text-left py-3 tableHeading">Age</th>
+                  <th class="text-left py-3 tableHeading">
                     Discipline
                   </th>
-                  <th class="text-left py-3 font-medium textColor">Status</th>
+                  <th class="text-left py-3 tableHeading">Status</th>
                 </tr>
               </thead>
               <tbody>
@@ -352,10 +353,10 @@
                   <td class="py-4 textColor">Marketing</td>
                   <td class="py-4 textColor">22</td>
                   <td class="py-4">
-                    <span class="text-green-500">+100%</span>
+                    <span><span style="color: #16C098;">+</span><span class="textColor">100%</span></span>
                   </td>
                   <td class="py-4">
-                    <span class="px-3 py-1 rounded-md bg-green-800 text-green-200 text-sm">Permanent</span>
+                    <span class="px-3 py-1 rounded-md text-sm statusPermanent">Permanent</span>
                   </td>
                 </tr>
 
@@ -371,10 +372,10 @@
                   <td class="py-4 textColor">Finance</td>
                   <td class="py-4 textColor">24</td>
                   <td class="py-4">
-                    <span class="text-green-500">+95%</span>
+                    <span><span style="color: #16C098;">+</span><span class="textColor">95%</span></span>
                   </td>
                   <td class="py-4">
-                    <span class="px-3 py-1 rounded-md bg-gray-600 text-gray-300 text-sm">Contract</span>
+                    <span class="px-3 py-1 rounded-md text-sm statusContract">Contract</span>
                   </td>
                 </tr>
 
@@ -390,10 +391,10 @@
                   <td class="py-4 textColor">R&D</td>
                   <td class="py-4 textColor">28</td>
                   <td class="py-4">
-                    <span class="text-green-500">+89%</span>
+                    <span><span style="color: #16C098;">+</span><span class="textColor">89%</span></span>
                   </td>
                   <td class="py-4">
-                    <span class="px-3 py-1 rounded-md bg-green-800 text-green-200 text-sm">Permanent</span>
+                    <span class="px-3 py-1 rounded-md text-sm statusPermanent">Permanent</span>
                   </td>
                 </tr>
               </tbody>

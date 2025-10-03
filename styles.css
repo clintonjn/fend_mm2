@@ -1605,6 +1605,75 @@ video {
   transition: transform 0.2s ease;
 }
 
+/* Table heading styles */
+.tableHeading {
+  color: #949494;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.tableHeading:is(.dark *) {
+  color: #EAEAEA;
+}
+
+/* Status badge styles */
+.statusPermanent {
+  background-color: #16C09833;
+  color: #16C098;
+}
+
+.statusPermanent:is(.dark *) {
+  background-color: #0F352C;
+  color: #19D7AA;
+}
+
+.statusContract {
+  background-color: #A7A7A733;
+  color: #5C5C5C;
+  min-width: 100px;
+  display: inline-block;
+  text-align: center;
+}
+
+.statusContract:is(.dark *) {
+  background-color: #AFAFAF33;
+  color: #EAEAEA;
+}
+
+/* Filter & Sort button styles */
+.filterSortBtn {
+  background-color: #F6F6F6;
+  color: #1A2B88;
+}
+
+.filterSortBtn:is(.dark *) {
+  background-color: #2D2D2D;
+  color: #8894FF;
+}
+
+/* Responsive button positioning */
+.responsiveFilterBtn {
+  transform: translateX(0px);
+}
+
+@media (min-width: 640px) {
+  .responsiveFilterBtn {
+    transform: translateX(-20px);
+  }
+}
+
+@media (min-width: 768px) {
+  .responsiveFilterBtn {
+    transform: translateX(-50px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .responsiveFilterBtn {
+    transform: translateX(-100px);
+  }
+}
+
 .blueTextColor:is(.dark *){
   color: #8894FF;
 }
