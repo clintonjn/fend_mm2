@@ -21,6 +21,34 @@
         overflow-x: auto;
       }
     }
+
+    /* Custom checkbox styling - filled instead of tick mark */
+    #toggle-view, #toggle-applied {
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border: 2px solid;
+      border-radius: 3px;
+      position: relative;
+    }
+
+    #toggle-view {
+      border-color: #F2EFFF;
+    }
+
+    #toggle-applied {
+      border-color: #5832E6;
+    }
+
+    #toggle-view:checked {
+      background-color: #F2EFFF;
+      border-color:  #F2EFFF;
+    }
+
+    #toggle-applied:checked {
+      background-color:  #5832E6;
+      border-color:  #5832E6;
+    }
   </style>
 </head>
 
